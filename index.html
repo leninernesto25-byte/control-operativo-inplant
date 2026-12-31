@@ -161,7 +161,7 @@ tbody tr:hover{background:#eef4ff;}
 .toast{position:fixed;bottom:20px;right:20px;background:var(--azul);color:#fff;padding:12px 18px;border-radius:8px;font-size:13px;z-index:100;opacity:0;transition:.3s;}
 .toast.show{opacity:1;}
 
-.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
 
 .ger-portada{background:var(--azul-osc);border-radius:12px;padding:22px 26px 20px;margin-bottom:16px;color:#fff;}
 .ger-portada-top{margin-bottom:10px;}
@@ -190,6 +190,159 @@ tbody tr:hover{background:#eef4ff;}
 .cfg-row input[type=number]{width:90px;padding:5px 8px;border:1px solid var(--borde);border-radius:6px;font-size:12.5px;}
 
 @media(max-width:900px){.charts-row{grid-template-columns:1fr;}.form-grid{grid-template-columns:1fr;}.form-grid .full,.check-row{grid-column:1;}}
+
+/* ================= REFRESH VISUAL 2027 — capa de estilos (se puede quitar sin afectar funciones) ================= */
+:root{
+ --azul:#16275f; --azul-osc:#0f1c47; --azul-med:#2447b5;
+ --verde:#1f6f55; --verde-bg:#e4f3ec; --verde-fila:#f8f9fc;
+ --naranja:#8a6212; --naranja-bg:#f6eedb;
+ --rojo:#b0382f; --rojo-bg:#f9e7e5;
+ --morado:#5a4d92; --morado-bg:#eeecf7;
+ --amarillo:#8a6212; --amarillo-bg:#f6eedb;
+ --gris:#5d6984; --gris-claro:#8a94ab;
+ --bg:#f2f4f9; --card:#ffffff; --borde:#dde3ee; --texto:#162038;
+ --sombra:0 1px 2px rgba(22,39,95,.05),0 4px 14px rgba(22,39,95,.04);
+ --font-serif:'IBM Plex Sans',-apple-system,system-ui,sans-serif;
+}
+body{-webkit-font-smoothing:antialiased;line-height:1.45;}
+::selection{background:#cfdcff;}
+*{scrollbar-width:thin;scrollbar-color:#b9c3da transparent;}
+
+/* Encabezado */
+.topheader{padding:12px 28px;gap:20px;border-bottom:1px solid var(--borde);}
+.logo-img{height:44px;}
+.header-divider{height:32px;}
+.title-block .title-main{font-family:var(--font-sans);font-size:16px;font-weight:650;letter-spacing:-.1px;text-transform:none;color:var(--azul);}
+.title-block .title-sub{font-size:12px;color:var(--gris);margin-top:1px;}
+.chip-anio{margin-left:auto;font-size:11.5px;font-weight:650;color:var(--azul-med);background:#e8eeff;border:1px solid #cdd9fb;border-radius:20px;padding:4px 12px;letter-spacing:.2px;white-space:nowrap;}
+.chip-anio + .sync-corner{margin-left:0;}
+.sync-corner{font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;background:#eef6f2;}
+
+/* Pestañas fijas arriba */
+.tabsbar{position:sticky;top:0;z-index:30;padding:0 24px;gap:2px;box-shadow:0 1px 0 var(--borde),0 6px 14px -12px rgba(22,39,95,.35);}
+.tab{padding:13px 14px 11px;font-size:13.5px;border-bottom-width:3px;transition:color .15s,background .15s;border-radius:6px 6px 0 0;}
+.tab:hover{background:#f4f6fc;}
+.tab.activo{font-weight:650;}
+
+/* Títulos de pantalla */
+.main{padding:24px 28px 64px;}
+.encabezado-p{margin-bottom:20px;}
+.encabezado-p h2{font-family:var(--font-sans);font-size:22px;font-weight:650;letter-spacing:-.3px;color:var(--azul);}
+.encabezado-p p{font-size:13px;}
+
+/* Tarjetas */
+.card{border-radius:12px;box-shadow:var(--sombra);margin-bottom:20px;}
+.card .card-head{padding:16px 20px 12px;}
+.card .card-head h3{font-size:14.5px;font-weight:650;letter-spacing:-.1px;}
+.card[style*="border:2px"]{border:1px solid var(--borde)!important;border-top:3px solid var(--azul)!important;}
+.card[style*="border:2px solid var(--verde)"]{border-top-color:var(--verde)!important;}
+
+/* Indicadores */
+.kpis{gap:14px;margin-bottom:20px;}
+.kpi{border-radius:12px;box-shadow:var(--sombra);border:1px solid var(--borde);border-top:1px solid var(--borde);padding:16px 18px;position:relative;overflow:hidden;}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--borde);}
+.kpi.c1::before{background:var(--azul-med);}
+.kpi.c2::before{background:#0e7490;}
+.kpi.c3::before{background:var(--morado);}
+.kpi.alerta::before{background:var(--rojo);}
+.kpi.c1,.kpi.c2,.kpi.c3,.kpi.alerta{border-top-color:var(--borde);}
+.kpi .icon{width:40px;height:40px;border-radius:10px;}
+.kpi.c1 .icon{background:#e8eeff;color:var(--azul-med);}
+.kpi.c2 .icon{background:#e2f3f7;color:#0e7490;}
+.kpi .txt .num{font-family:var(--font-sans);font-weight:650;font-size:24px;letter-spacing:-.4px;font-variant-numeric:tabular-nums;}
+.kpi .txt .lbl{font-size:12.5px;font-weight:600;color:var(--texto);}
+.kpi .txt .sub{font-size:11.5px;}
+
+
+/* Indicadores (KPI) — versión sobria: etiqueta arriba, cifra grande, icono discreto a la derecha */
+.kpi{display:flex;flex-direction:row-reverse;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px 16px 20px;border-radius:10px;border:1px solid var(--borde);box-shadow:0 1px 2px rgba(22,39,95,.05);overflow:visible;}
+.kpi::before{display:none;}
+.kpi.c1,.kpi.c2,.kpi.c3,.kpi.alerta{border-top:1px solid var(--borde);}
+.kpi .icon{width:34px;height:34px;border-radius:8px;background:#eef2fb!important;color:var(--azul)!important;flex-shrink:0;}
+.kpi .icon svg{width:18px;height:18px;}
+.kpi .icon:empty{display:none;}
+.kpi .txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;}
+.kpi .txt .lbl{order:1;font-size:12.5px;font-weight:600;color:var(--gris);line-height:1.3;}
+.kpi .txt .num{order:2;font-size:28px;font-weight:650;color:var(--azul);letter-spacing:-.6px;line-height:1.15;margin:2px 0 1px;font-family:var(--font-sans);font-variant-numeric:tabular-nums;}
+.kpi .txt .sub{order:3;font-size:11.5px;color:var(--gris-claro);margin-top:1px;}
+.kpi .txt .tendencia{order:3;}
+.kpi.alerta .txt .num{color:var(--rojo);}
+.kpi.alerta .icon{background:var(--rojo-bg)!important;color:var(--rojo)!important;}
+.kpis{gap:12px;}
+.seg-tipo-fact{margin-bottom:18px!important;}
+.seg-tipo-fact .btn{padding:8px 16px;}
+
+
+/* Reportes operativos: rejillas ordenadas */
+.rep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px;align-items:start;}
+.rep-grid>.card{margin-bottom:0;}
+table.rep td,table.rep th{padding-left:14px;padding-right:14px;}
+@media(max-width:900px){.rep-grid{grid-template-columns:1fr;}}
+
+/* Barras de filtro y botones */
+.filterbar{background:#f7f9fd;padding:12px 20px;gap:10px;}
+.filterbar input,.filterbar select,.ger-filtrobar select{border-radius:8px;border:1px solid var(--borde);background:#fff;transition:border-color .15s,box-shadow .15s;}
+.btn{border-radius:8px;padding:9px 16px;font-weight:600;letter-spacing:.1px;transition:background .15s,box-shadow .15s,transform .05s;box-shadow:0 1px 2px rgba(22,39,95,.15);font-family:var(--font-sans);}
+.btn:hover{background:#1c3a97;}
+.btn:active{transform:translateY(1px);}
+.btn.sec{background:#fff;box-shadow:none;border:1px solid #b9c8f0;color:var(--azul-med);}
+.btn.sec:hover{background:#eef3ff;}
+.btn.verde:hover{background:#185a45;}
+.btn.rojo:hover{background:#962f27;}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;}
+.btn.chico{padding:5px 11px;border-radius:7px;}
+.toolbar-top{padding:16px 20px 12px;}
+input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:none;border-color:var(--azul-med);box-shadow:0 0 0 3px rgba(36,71,181,.16);}
+.btn:focus-visible{box-shadow:0 0 0 3px rgba(36,71,181,.3);}
+
+/* Tablas */
+table{font-size:12.5px;}
+th{background:var(--azul);color:#cdd6f2;font-size:10.5px;letter-spacing:.55px;border-bottom:0;}
+td{padding:9px 12px;border-bottom:1px solid #edf0f7;}
+tbody tr:nth-child(even){background:var(--verde-fila);}
+tbody tr:hover{background:#edf3ff;}
+.fila-filtro-col,.fila-filtro-col td{background:#f4f7fc;}
+.fila-filtro-col input,.fila-filtro-col select{border-radius:6px;border:1px solid var(--borde);}
+.cliente-cell{font-weight:600;}
+.correlativo-cell{color:var(--azul);font-weight:600;font-family:var(--font-mono);font-size:12px;}
+.estado-ctrl{background:#fff;border-color:var(--borde);}
+
+/* Etiquetas de estado */
+.pill{padding:3px 10px;font-weight:650;font-size:11px;letter-spacing:.1px;}
+.pill.ok{background:var(--verde-bg);color:#17614a;}
+.pill.azul{background:#e8eeff;color:#1f3f9f;}
+.pill.neutro{background:#edf0f6;color:#56627d;}
+
+/* Ventanas emergentes */
+.modal-bg{background:rgba(12,22,52,.5);backdrop-filter:blur(2px);}
+.modal{border-radius:14px;padding:26px;box-shadow:0 20px 60px rgba(12,22,52,.35);}
+.modal h3{font-family:var(--font-sans);font-size:18px;font-weight:650;letter-spacing:-.2px;margin-bottom:16px;}
+.modal .seccion{color:var(--azul-med);letter-spacing:.6px;border-bottom:1px solid var(--borde);padding-bottom:6px;}
+.form-grid{gap:14px;}
+.form-grid label{font-size:12px;color:var(--gris);}
+.form-grid input,.form-grid select,.form-grid textarea{border-radius:8px;padding:9px 11px;background:#fff;transition:border-color .15s,box-shadow .15s;}
+.modal-actions{padding-top:14px;border-top:1px solid var(--borde);margin-top:20px;}
+.toast{border-radius:10px;box-shadow:0 8px 24px rgba(12,22,52,.3);padding:12px 20px;font-weight:500;}
+
+/* Reportes gerenciales */
+.ger-portada{background:linear-gradient(135deg,var(--azul-osc),#1d3382);border-radius:14px;box-shadow:var(--sombra);}
+.ger-portada-titulo{font-family:var(--font-sans);font-weight:650;font-size:26px;letter-spacing:-.4px;}
+.ger-filtrobar{border-radius:12px;box-shadow:var(--sombra);}
+.ger-seccion{font-family:var(--font-sans);font-size:15px;font-weight:650;letter-spacing:-.1px;}
+.ger-num{background:var(--azul);border-radius:6px;}
+.ger-nota{background:#f7f9fd;border-radius:10px;}
+
+/* Acceso */
+#login{background:linear-gradient(180deg,#f7f9fd 0%,#e9eefa 100%);}
+#login input{border-radius:10px;box-shadow:var(--sombra);}
+#login button{border-radius:10px;padding:11px 28px;box-shadow:0 2px 8px rgba(22,39,95,.25);}
+
+/* Configuración */
+.cfg-row{padding:9px 0;}
+.cfg-row input[type=number]{border-radius:7px;}
+
+@media(max-width:900px){.main{padding:18px 14px 60px;}.topheader{padding:10px 14px;flex-wrap:wrap;}.tabsbar{padding:0 8px;}.chip-anio{display:none;}}
+@media print{.tabsbar,.topheader{position:static;box-shadow:none;}}
 </style>
 </head>
 <body>
@@ -213,9 +366,10 @@ tbody tr:hover{background:#eef4ff;}
   </div>
   <div class="header-divider"></div>
   <div class="title-block">
-   <div class="title-main">CONTROL OPERATIVO · IMPORTACIÓN / EXPORTACIÓN</div>
-   <div class="title-sub">Dashboard · Importaciones · Exportaciones · Facturación · Reportes</div>
+   <div class="title-main">Control Operativo</div>
+   <div class="title-sub">Importación y Exportación · Trámites, facturación y reportes</div>
   </div>
+  <div class="chip-anio" id="chipAnio"></div>
   <div class="sync-corner" id="syncBadge">● conectando...</div>
  </div>
 
@@ -368,7 +522,11 @@ tbody tr:hover{background:#eef4ff;}
   </div>
 
   <div class="pantalla" id="p-reportesOp">
-   <div class="encabezado-p"><h2>Reportes operativos</h2><p>Tiempos y avance por operación</p></div>
+   <div class="encabezado-p"><h2>Reportes operativos</h2><p>Qué está pasando en la operación, dónde se atora y qué atender primero</p></div>
+   <div id="repOpAnual"></div>
+   <div id="repOpInsights"></div>
+   <div id="repOpComparativo"></div>
+   <div class="ger-seccion" style="margin-top:6px;">Detalle por operación <span class="ger-seccion-cap">Filtra por fechas, columnas o exporta a CSV</span></div>
    <div class="card">
     <div class="filterbar">
      <label style="font-size:12px;color:var(--gris);">Desde <input type="date" id="repOpDesde"></label>
@@ -441,6 +599,22 @@ tbody tr:hover{background:#eef4ff;}
       <button class="btn verde" onclick="descargarRespaldoCompleto()">Descargar copia de seguridad (Excel)</button>
       <span id="respaldoInfo" style="font-size:12px;color:var(--gris);align-self:center;"></span>
      </div>
+    </div>
+   </div>
+   <div class="card" style="border:2px solid var(--azul);">
+    <div class="card-head"><h3>Cierre de año</h3></div>
+    <div style="padding:0 18px 18px;">
+     <p style="font-size:12.5px;color:var(--gris);margin-top:0;">Prepara el cierre: revisa qué queda abierto, descarga el reporte y el respaldo del año, y archiva de una vez lo ya cerrado. No cambia precios ni borra nada.</p>
+     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+      <label style="font-size:12.5px;color:var(--gris);">Año a cerrar: <select id="cierreAnio" onchange="renderCierre()"></select></label>
+     </div>
+     <div id="cierreChecklist" style="margin-bottom:12px;"></div>
+     <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn" onclick="descargarReporteCierre()">1. Reporte de cierre (Excel)</button>
+      <button class="btn verde" onclick="descargarRespaldoCompleto(document.getElementById('cierreAnio').value)">2. Respaldo del año (Excel)</button>
+      <button class="btn sec" id="btnArchivarCierre" onclick="archivarCerradosDelAnio()">3. Archivar lo cerrado</button>
+     </div>
+     <p style="font-size:11.5px;color:var(--gris);margin-bottom:0;">Orden recomendado: 1 y 2 primero, y archiva al final. El año de cada operación es el de su Fecha de Solicitud (si no tiene, el de la Fecha de Ingreso).</p>
     </div>
    </div>
    <div class="card">
@@ -810,7 +984,7 @@ document.querySelectorAll('.tabsbar .tab').forEach(el=>{
   if(p==='facturacion') renderFacturacion();
   if(p==='reportesOp') renderReporteOperativo();
   if(p==='reportesGer') renderReportesGerenciales();
-  if(p==='config') renderConfig();
+  if(p==='config'){ renderConfig(); renderCierre(); }
   forzarRecalculoScrollTablas();
  });
 });
@@ -858,7 +1032,7 @@ function iniciarSync(){
   document.getElementById('cnt-facturacion').textContent = operaciones.filter(o=>o.facturacion==='Pendiente').length;
   construirFilaFiltrosColumnas('importaciones'); construirFilaFiltrosColumnas('exportaciones');
   renderDashboard(); renderTabla('importaciones'); renderTabla('exportaciones');
-  renderFacturacion(); renderReporteOperativo(); renderReportesGerenciales();
+  renderFacturacion(); renderReporteOperativo(); renderReportesGerenciales(); if(typeof renderCierre==='function') renderCierre();
   forzarRecalculoScrollTablas();
  }, err=>{
   document.getElementById('syncBadge').innerHTML = '🔴 Error de conexión — revisa firebaseConfig';
@@ -889,6 +1063,7 @@ function buscarClienteInfo(nombre){
 }
 
 function diasEntre(f1,f2){ return Math.round((new Date(f2)-new Date(f1))/86400000); }
+document.addEventListener('DOMContentLoaded',()=>{ const c=document.getElementById('chipAnio'); if(c) c.textContent='Ejercicio '+new Date().getFullYear(); });
 function hoyStr(){ return new Date().toISOString().slice(0,10); }
 function etapasDe(tipo){ return tipo==='Importación' ? configEtapas.import : configEtapas.export; }
 function operacionesDe(tipo){ return tipo==='Importación' ? configOperaciones.import : configOperaciones.export; }
@@ -1045,13 +1220,20 @@ function etapaCtrl(op){
   <span class="arrow" onclick="cambiarEtapa('${op.id}',1)">›</span>
  </span>`;
 }
+function marcasDeEtapa(opPrevia, tipo, etapaNueva){
+ // Guarda desde cuándo está en el estado actual y cuándo se completó (alimenta los reportes operativos)
+ if(opPrevia && opPrevia.etapa===etapaNueva) return {};
+ const ultima = etapasDe(tipo).slice(-1)[0];
+ const ahora = new Date().toISOString();
+ return {etapaDesde: ahora, completadoEn: etapaNueva===ultima ? ahora : ''};
+}
 function cambiarEtapa(id,dir){
  const op = operaciones.find(o=>o.id===id);
  if(!op) return;
  const etapas = etapasDe(op.tipo);
  let idx = etapas.indexOf(op.etapa) + dir;
  if(idx<0) idx=0; if(idx>=etapas.length) idx=etapas.length-1;
- colOperaciones.doc(id).update({etapa:etapas[idx], actualizadoEn:new Date().toISOString(), actualizadoPor:usuarioActual});
+ colOperaciones.doc(id).update({etapa:etapas[idx], ...marcasDeEtapa(op, op.tipo, etapas[idx]), actualizadoEn:new Date().toISOString(), actualizadoPor:usuarioActual});
 }
 
 function renderDashboard(){
@@ -1063,9 +1245,9 @@ function renderDashboard(){
  const rechazadas = operaciones.filter(o=>o.rechazado);
  const riesgoLegal = activas.filter(o=>{ const r = estadoLegalInfo(o).restantes; return r!==null && r<=3; });
  document.getElementById('dashKpis').innerHTML = `
-  <div class="kpi c1"><div class="icon">${ICONOS_SVG.importar}</div><div class="txt"><div class="num">${imp.length}</div><div class="lbl">Importaciones totales</div></div></div>
-  <div class="kpi c2"><div class="icon">${ICONOS_SVG.exportar}</div><div class="txt"><div class="num">${exp.length}</div><div class="lbl">Exportaciones totales</div></div></div>
-  <div class="kpi c3"><div class="icon">${ICONOS_SVG.ciclo}</div><div class="txt"><div class="num">${activas.length}</div><div class="lbl">Trámites activos</div></div></div>
+  <div class="kpi c1"><div class="icon">${ICONOS_SVG.importar}</div><div class="txt"><div class="num">${imp.length.toLocaleString('en-US')}</div><div class="lbl">Importaciones totales</div></div></div>
+  <div class="kpi c2"><div class="icon">${ICONOS_SVG.exportar}</div><div class="txt"><div class="num">${exp.length.toLocaleString('en-US')}</div><div class="lbl">Exportaciones totales</div></div></div>
+  <div class="kpi c3"><div class="icon">${ICONOS_SVG.ciclo}</div><div class="txt"><div class="num">${activas.length.toLocaleString('en-US')}</div><div class="lbl">Trámites activos</div></div></div>
   <div class="kpi ${vencidas.length?'alerta':'c1'}"><div class="icon">${ICONOS_SVG.alerta}</div><div class="txt"><div class="num">${vencidas.length}</div><div class="lbl">Trámites vencidos</div></div></div>
   <div class="kpi c2"><div class="icon">${ICONOS_SVG.factura}</div><div class="txt"><div class="num">${porFacturar.length}</div><div class="lbl">Por facturar</div></div></div>
   <div class="kpi ${rechazadas.length?'alerta':'c1'}"><div class="icon">${ICONOS_SVG.prohibido}</div><div class="txt"><div class="num">${rechazadas.length}</div><div class="lbl">Rechazadas</div></div></div>
@@ -1305,6 +1487,7 @@ function guardarOperacion(){
   actualizadoPor: usuarioActual,
   actualizadoEn: new Date().toISOString()
  };
+ Object.assign(data, marcasDeEtapa(editandoId ? operaciones.find(o=>o.id===editandoId) : null, tipoModalActual, data.etapa));
  if(editandoId){
   conTimeout(colOperaciones.doc(editandoId).update(data), 10000)
    .then(()=>{ mostrarToast('✓ Guardado'); cerrarModal(); })
@@ -1811,6 +1994,188 @@ function renderReporteOperativo(){
   const dias = o.fechaInicio ? diasEntre(o.fechaInicio, hoyStr()) : '-';
   return `<tr><td class="correlativo-cell">${o.correlativo||'-'}</td><td class="cliente-cell">${o.cliente}</td><td>${o.tipo}</td><td>${regimenPill(o)}</td><td>${operacionPill(o)}</td><td>${dias}</td><td>${o.etapa}</td><td>${estadoPill(o)}</td></tr>`;
  }).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--gris);">Sin datos en este rango</td></tr>';
+ renderInsightsOperativos();
+ renderReportePorAnio();
+}
+
+
+
+function cardRep(titulo, cap, thead, body, al){
+ return `<div class="card"><div class="card-head"><h3>${titulo}</h3><span style="font-size:11.5px;color:var(--gris-claro);">${cap}</span></div><div class="tbl-wrap" style="max-height:none;"><table class="rep" data-al="${al||''}"><thead><tr>${thead.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div></div>`;
+}
+function alinearTablasRep(cont){
+ if(!cont) return;
+ cont.querySelectorAll('table[data-al]').forEach(t=>{
+  const al = (t.dataset.al||'').split(',');
+  t.querySelectorAll('tr').forEach(tr=>{ [...tr.children].forEach((c,i)=>{ if(c.colSpan>1) return; c.style.textAlign = (al[i]||'l')==='r' ? 'right' : 'left'; }); });
+ });
+}
+
+// ---------- REPORTE POR AÑO ----------
+let anioRepOp = '';
+function renderReportePorAnio(){
+ const cont = document.getElementById('repOpAnual');
+ const contComp = document.getElementById('repOpComparativo');
+ if(!cont) return;
+ const esc = t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const usd = n=>'$'+(Math.round((n||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const pct = (n,t)=>t? Math.round(n*100/t) : 0;
+ const pl = (n,sing,plur)=>n+' '+(n===1?sing:plur);
+ const conAnio = operaciones.filter(o=>anioDeOperacion(o));
+ const anios = [...new Set(conAnio.map(anioDeOperacion))].sort().reverse();
+ if(!anios.length){ cont.innerHTML=''; if(contComp) contComp.innerHTML=''; return; }
+ if(!anioRepOp || !anios.includes(anioRepOp)) anioRepOp = anios.includes(String(new Date().getFullYear())) ? String(new Date().getFullYear()) : anios[0];
+ const ult = o=>etapasDe(o.tipo).slice(-1)[0];
+ const resumen = ops=>({
+  n:ops.length, imp:ops.filter(o=>o.tipo==='Importación').length, exp:ops.filter(o=>o.tipo==='Exportación').length,
+  comp:ops.filter(o=>o.etapa===ult(o)&&!o.rechazado).length, proc:ops.filter(o=>o.etapa!==ult(o)&&!o.rechazado).length, rech:ops.filter(o=>o.rechazado).length,
+  V:ops.filter(o=>o.selectivo==='Verde').length, A:ops.filter(o=>o.selectivo==='Amarillo').length, R:ops.filter(o=>o.selectivo==='Rojo').length,
+  total:ops.reduce((t,o)=>t+totalOperacion(o),0),
+  fact:ops.filter(o=>o.facturacion==='Facturado').reduce((t,o)=>t+totalOperacion(o),0),
+  pend:ops.filter(o=>(o.facturacion||'Pendiente')!=='Facturado').reduce((t,o)=>t+totalOperacion(o),0),
+  horas:ops.reduce((t,o)=>t+(o.horasTiempoExtra||0),0)
+ });
+ // comparativo de todos los años
+ const filas = anios.map((a,i)=>{ const r = resumen(conAnio.filter(o=>anioDeOperacion(o)===a)); const prev = anios[i+1] ? resumen(conAnio.filter(o=>anioDeOperacion(o)===anios[i+1])) : null;
+  const dif = prev&&prev.n ? Math.round((r.n-prev.n)*100/prev.n) : null;
+  return `<tr style="${a===anioRepOp?'background:#edf3ff;':''}cursor:pointer;" onclick="anioRepOp='${a}';renderReportePorAnio();document.getElementById('repOpAnual').scrollIntoView({behavior:'smooth',block:'start'})"><td class="cliente-cell">${a}</td><td><b>${r.n}</b>${dif!==null?` <span style="font-size:11px;color:${dif>=0?'var(--verde)':'var(--rojo)'};">${dif>=0?'▲':'▼'} ${Math.abs(dif)}%</span>`:''}</td><td>${r.imp}</td><td>${r.exp}</td><td>${r.comp}</td><td>${r.proc}</td><td>${r.rech}</td><td>${pct(r.R,r.V+r.A+r.R)}%</td><td class="mono">${usd(r.total)}</td><td class="mono">${usd(r.fact)}</td><td class="mono">${usd(r.pend)}</td></tr>`; }).join('');
+ // detalle del año elegido
+ const ops = conAnio.filter(o=>anioDeOperacion(o)===anioRepOp);
+ const R = resumen(ops);
+ const mesesHtml = MESES.map((m,i)=>{ const k = anioRepOp+'-'+String(i+1).padStart(2,'0'); const d = ops.filter(o=>mesFacturaKeyDe(o)===k); const im = d.filter(o=>o.tipo==='Importación').length, ex = d.length-im;
+  return {m, n:d.length, im, ex, tot:d.reduce((t,o)=>t+totalOperacion(o),0)}; });
+ const maxMes = Math.max(1,...mesesHtml.map(x=>x.n));
+ const pico = mesesHtml.slice().sort((a,b)=>b.n-a.n)[0];
+ const barra = (n,max)=>`<div style="display:flex;align-items:center;gap:8px;"><div style="flex:1;background:#edf0f7;border-radius:4px;height:8px;min-width:60px;"><div style="width:${Math.round(n*100/max)}%;background:var(--azul-med);height:8px;border-radius:4px;"></div></div><span class="mono" style="min-width:22px;text-align:right;">${n}</span></div>`;
+ const porCod = {}; ops.forEach(o=>{ const k=(o.operacion||'(sin código)')+'|'+o.tipo; const g=porCod[k]=porCod[k]||{cod:o.operacion||'(sin código)',tipo:o.tipo,n:0,t:0}; g.n++; g.t+=totalOperacion(o); });
+ const codList = Object.values(porCod).sort((a,b)=>b.n-a.n);
+ const porCli = {}; ops.forEach(o=>{ const k=o.clienteFacturar||o.cliente||'(sin asignar)'; const g=porCli[k]=porCli[k]||{n:0,t:0}; g.n++; g.t+=totalOperacion(o); });
+ const cliList = Object.entries(porCli).sort((a,b)=>b[1].n-a[1].n).slice(0,10);
+ const porTram = {}; ops.forEach(o=>{ const k=o.responsable||'Sin asignar'; const g=porTram[k]=porTram[k]||{n:0,c:0}; g.n++; if(o.etapa===ult(o)&&!o.rechazado) g.c++; });
+ const tramList = Object.entries(porTram).sort((a,b)=>b[1].n-a[1].n);
+ const kpi = (cls,num,lbl,sub)=>`<div class="kpi ${cls}"><div class="txt"><div class="num">${num}</div><div class="lbl">${lbl}</div>${sub?`<div class="sub">${sub}</div>`:''}</div></div>`;
+ const card = cardRep;
+ const empty = n=>`<tr><td colspan="${n}" style="text-align:center;color:var(--gris);">Sin datos</td></tr>`;
+ cont.innerHTML = `
+  <div class="ger-seccion" style="margin-top:0;">Reporte por año
+   <span style="margin-left:auto;display:flex;align-items:center;gap:10px;font-family:var(--font-sans);font-weight:400;">
+    <select onchange="anioRepOp=this.value;renderReportePorAnio()" aria-label="Año" style="padding:7px 10px;border:1px solid var(--borde);border-radius:8px;font-size:13px;font-weight:600;color:var(--azul);">${anios.map(a=>`<option value="${a}" ${a===anioRepOp?'selected':''}>${a}</option>`).join('')}</select>
+    <button class="btn sec chico" onclick="descargarReporteCierre('${anioRepOp}')">Descargar Excel ${anioRepOp}</button>
+   </span>
+  </div>
+  <div style="font-size:11.5px;color:var(--gris-claro);margin:-4px 0 14px;">El año se toma de la Fecha de Solicitud (si no hay, la de Ingreso), igual que Facturación.</div>
+  <div class="kpis">
+   ${kpi('c1',R.n,'Trámites en '+anioRepOp, pl(R.imp,'importación','importaciones')+' · '+pl(R.exp,'exportación','exportaciones'))}
+   ${kpi('c3',R.comp,'Completados', pct(R.comp,R.n)+'% del año · '+R.proc+' en proceso')}
+   ${kpi('c2',usd(R.total),'Total del año', R.horas?('incluye '+R.horas+' h extra'):'')}
+   ${kpi('c1',usd(R.fact),'Facturado', pct(R.fact,R.total)+'% del total')}
+   ${kpi(R.pend>0?'alerta':'c1',usd(R.pend),'Sin facturar', R.pend>0?'proforma o pendiente':'todo facturado')}
+   ${kpi('c3',pico&&pico.n?pico.m:'-','Mes con más trámites', pico&&pico.n?pl(pico.n,'trámite','trámites'):'')}
+  </div>
+  <div class="rep-grid">
+   ${card('Trámites por mes · '+anioRepOp,'Importación y exportación',['Mes','Trámites','Import.','Export.','Total USD'],mesesHtml.map(x=>`<tr><td class="cliente-cell">${x.m}</td><td style="width:34%;">${barra(x.n,maxMes)}</td><td>${x.im}</td><td>${x.ex}</td><td class="mono">${usd(x.tot)}</td></tr>`).join(''),'l,l,r,r,r')}
+   ${card('Top 10 clientes','Por cantidad de trámites',['Cliente a facturar','Trámites','Total USD'],cliList.map(([n,g])=>`<tr><td class="cliente-cell">${esc(n)}</td><td>${g.n}</td><td class="mono">${usd(g.t)}</td></tr>`).join('')||empty(3),'l,r,r')}
+  </div>
+  <div class="rep-grid">
+   ${card('Por tipo de trámite','Código de operación',['Operación','Tipo','Trámites','Total USD'],codList.map(g=>`<tr><td class="cliente-cell">${esc(g.cod)}</td><td>${g.tipo}</td><td>${g.n}</td><td class="mono">${usd(g.t)}</td></tr>`).join('')||empty(4),'l,l,r,r')}
+   ${card('Por tramitador','Trámites del año y completados',['Tramitador','Trámites','Completados'],tramList.map(([n,g])=>`<tr><td class="cliente-cell">${esc(n)}</td><td>${g.n}</td><td>${g.c}</td></tr>`).join('')||empty(3),'l,r,r')}
+  </div>
+  `;
+ alinearTablasRep(cont);
+ if(contComp) contComp.innerHTML = `
+  <div class="ger-seccion" style="margin-top:30px;">Comparativo anual <span class="ger-seccion-cap">Todos los años · clic en un año para ver su detalle arriba</span></div>
+  ${card('Año contra año','Trámites, facturación y riesgo',['Año','Trámites','Import.','Export.','Completados','En proceso','Rechazados','% Rojo','Total USD','Facturado','Sin facturar'],filas,'l,r,r,r,r,r,r,r,r,r,r')}`;
+ alinearTablasRep(contComp);
+}
+
+// ---------- LECTURA OPERATIVA (hallazgos automáticos) ----------
+function renderInsightsOperativos(){
+ const cont = document.getElementById('repOpInsights');
+ if(!cont) return;
+ const desde = document.getElementById('repOpDesde')?.value, hasta = document.getElementById('repOpHasta')?.value;
+ const ultima = o=>etapasDe(o.tipo).slice(-1)[0];
+ const hoy = hoyStr();
+ const esc = t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const pct = (n,t)=>t? Math.round(n*100/t) : 0;
+ const prom = a=>a.length ? a.reduce((x,y)=>x+y,0)/a.length : 0;
+ const f1 = n=>(Math.round(n*10)/10).toString().replace('.',',');
+
+ const activas = operaciones.filter(o=>o.etapa!==ultima(o) && !o.rechazado && !o.archivado && o.fechaInicio);
+ const dh = o=>diasHabilesTranscurridos(o.fechaInicio, hoy);
+ activas.forEach(o=>{ o.__dh = dh(o); });
+ let periodo = operaciones.filter(o=>o.fechaInicio);
+ if(desde) periodo = periodo.filter(o=>o.fechaInicio>=desde);
+ if(hasta) periodo = periodo.filter(o=>o.fechaInicio<=hasta);
+ const etiquetaPeriodo = (desde||hasta) ? 'del período filtrado' : 'de todo el histórico';
+
+ if(!operaciones.length){ cont.innerHTML = '<div class="ger-nota">Aún no hay operaciones registradas para analizar.</div>'; return; }
+
+ // ---- cálculos ----
+ const vencidas = activas.filter(o=>estadoLegalInfo(o).restantes!==null && estadoLegalInfo(o).restantes<0);
+ const enRiesgo = activas.filter(o=>{ const r = estadoLegalInfo(o).restantes; return r!==null && r>=0 && r<=3; });
+ const porEstado = {};
+ activas.forEach(o=>{ const k = o.tipo+'|'+o.etapa; const g = porEstado[k] = porEstado[k]||{tipo:o.tipo,etapa:o.etapa,ops:[]}; g.ops.push(o); });
+ const estados = Object.values(porEstado).map(g=>({...g, n:g.ops.length, prom:prom(g.ops.map(o=>o.__dh)), max:g.ops.reduce((a,b)=>b.__dh>a.__dh?b:a)})).sort((a,b)=>b.n-a.n);
+ const masAntiguo = activas.slice().sort((a,b)=>b.__dh-a.__dh)[0];
+ const estancados = activas.filter(o=>o.etapaDesde && diasHabilesTranscurridos(o.etapaDesde.slice(0,10), hoy)>=5);
+ const conSelectivo = periodo.filter(o=>['Verde','Amarillo','Rojo'].includes(o.selectivo));
+ const nSel = c=>conSelectivo.filter(o=>o.selectivo===c).length;
+ const tramitadores = {};
+ activas.forEach(o=>{ const k=o.responsable||'Sin asignar'; (tramitadores[k]=tramitadores[k]||{act:[],comp:[],riesgo:0,rojo:0,ciclo:[]}).act.push(o); });
+ periodo.filter(o=>o.etapa===ultima(o) && !o.rechazado).forEach(o=>{ const k=o.responsable||'Sin asignar'; const t=(tramitadores[k]=tramitadores[k]||{act:[],comp:[],riesgo:0,rojo:0,ciclo:[]}); t.comp.push(o);
+   if(o.completadoEn && o.fechaInicio){ t.ciclo.push(diasHabilesTranscurridos(o.fechaInicio, o.completadoEn.slice(0,10))); } });
+ Object.values(tramitadores).forEach(t=>{ t.riesgo = t.act.filter(o=>{const r=estadoLegalInfo(o).restantes; return r!==null && r<=3;}).length; t.rojo = t.act.filter(o=>o.selectivo==='Rojo').length; });
+ const tramList = Object.entries(tramitadores).sort((a,b)=>b[1].act.length-a[1].act.length);
+ const ciclos = [].concat(...Object.values(tramitadores).map(t=>t.ciclo));
+ const clientes = {};
+ periodo.forEach(o=>{ const k=o.clienteFacturar||o.cliente||'(sin asignar)'; const c=(clientes[k]=clientes[k]||{n:0,V:0,A:0,R:0}); c.n++; if(o.selectivo==='Verde')c.V++; else if(o.selectivo==='Amarillo')c.A++; else if(o.selectivo==='Rojo')c.R++; });
+ const cliList = Object.entries(clientes).sort((a,b)=>b[1].n-a[1].n);
+ const mesAct = hoy.slice(0,7);
+ const d = new Date(); d.setDate(1); d.setMonth(d.getMonth()-1);
+ const mesAnt = d.toISOString().slice(0,7);
+ const nMesAct = operaciones.filter(o=>mesKeyDe(o)===mesAct).length, nMesAnt = operaciones.filter(o=>mesKeyDe(o)===mesAnt).length;
+
+ // ---- hallazgos ----
+ const H = [];
+ const add = (clase, titulo, texto)=>H.push({clase,titulo,texto});
+ if(vencidas.length) add('bad','Plazo legal', `<b>${vencidas.length}</b> trámite${vencidas.length>1?'s':''} ya superó el plazo legal. Atender primero: ${vencidas.slice(0,3).map(o=>esc(o.correlativo)).join(', ')}${vencidas.length>3?'…':''}.`);
+ if(enRiesgo.length) add('warn','Por vencer', `<b>${enRiesgo.length}</b> vencen en 3 días hábiles o menos.`);
+ if(!vencidas.length && !enRiesgo.length) add('ok','Plazo legal','Ningún trámite activo está vencido ni cerca de vencer.');
+ if(estados.length){ const e = estados[0]; add(pct(e.n,activas.length)>=35?'warn':'info','Mayor acumulación', `Se concentran en «${esc(e.etapa)}» (${e.tipo.toLowerCase()}): <b>${e.n}</b> ${e.n===1?'trámite':'trámites'}, el ${pct(e.n,activas.length)}% de los activos, con ${f1(e.prom)} días hábiles de promedio.`); }
+ if(masAntiguo) add(masAntiguo.__dh>20?'bad':'info','Más antiguo', `${esc(masAntiguo.correlativo)} (${esc(masAntiguo.cliente)}) lleva <b>${masAntiguo.__dh}</b> días hábiles en «${esc(masAntiguo.etapa)}».`);
+ if(estancados.length) add('warn','Sin avanzar', `<b>${estancados.length}</b> ${estancados.length===1?'trámite lleva':'trámites llevan'} 5 días hábiles o más sin cambiar de estado.`);
+ if(conSelectivo.length){ const r = nSel('Rojo'), a = nSel('Amarillo');
+  add(r+a? (pct(r,conSelectivo.length)>=10?'warn':'info') : 'ok','Riesgo aduanero', `De ${conSelectivo.length} ${conSelectivo.length===1?'trámite':'trámites'} ${etiquetaPeriodo}: ${pct(nSel('Verde'),conSelectivo.length)}% Verde, ${pct(a,conSelectivo.length)}% Amarillo y ${pct(r,conSelectivo.length)}% Rojo.`); }
+ if(tramList.length>1){ const t = tramList[0], total = activas.length; if(total>=5 && pct(t[1].act.length,total)>=40) add('warn','Carga desigual', `<b>${esc(t[0])}</b> concentra ${t[1].act.length} de ${total} trámites activos (${pct(t[1].act.length,total)}%).`); }
+ if(cliList.length){ const [nom,c] = cliList[0]; add('info','Cliente principal', `<b>${esc(nom)}</b> aporta ${c.n} ${c.n===1?'trámite':'trámites'} (${pct(c.n,periodo.length)}% ${etiquetaPeriodo}).`); }
+ if(nMesAnt||nMesAct){ const dif = nMesAnt? Math.round((nMesAct-nMesAnt)*100/nMesAnt) : null; add('info','Volumen del mes', `Mes en curso: <b>${nMesAct}</b> ${nMesAct===1?'trámite':'trámites'}; mes anterior: ${nMesAnt}${dif!==null?` (${nMesAct>=nMesAnt?'+':''}${dif}% a la fecha)`:''}.`); }
+ if(ciclos.length) add('info','Tiempo de ciclo', `Los trámites completados con registro tardan en promedio <b>${f1(prom(ciclos))}</b> días hábiles de ingreso a completado (${ciclos.length} con dato).`);
+
+ const color = {bad:['var(--rojo)','var(--rojo-bg)'],warn:['#8a6212','#f6eedb'],ok:['var(--verde)','var(--verde-bg)'],info:['var(--azul-med)','#e8eeff']};
+ const hallazgosHtml = H.map(h=>`<div style="background:#fff;border:1px solid var(--borde);border-left:4px solid ${color[h.clase][0]};border-radius:10px;padding:11px 14px;box-shadow:var(--sombra);">
+   <div style="font-size:11px;font-weight:700;color:${color[h.clase][0]};margin-bottom:3px;">${h.titulo}</div>
+   <div style="font-size:13px;line-height:1.45;">${h.texto}</div></div>`).join('');
+
+ // ---- tablas ----
+ const barra = (n,max,col)=>`<div style="display:flex;align-items:center;gap:8px;"><div style="flex:1;background:#edf0f7;border-radius:4px;height:8px;min-width:60px;"><div style="width:${max?Math.round(n*100/max):0}%;background:${col};height:8px;border-radius:4px;"></div></div><span class="mono" style="min-width:22px;text-align:right;">${n}</span></div>`;
+ const rangos = [['0 a 5 días',0,5],['6 a 10 días',6,10],['11 a 15 días',11,15],['16 a 20 días',16,20],['Más de 20 días',21,9999]];
+ const aging = rangos.map(([lbl,a,b])=>({lbl, imp:activas.filter(o=>o.tipo==='Importación'&&o.__dh>=a&&o.__dh<=b).length, exp:activas.filter(o=>o.tipo==='Exportación'&&o.__dh>=a&&o.__dh<=b).length}));
+ const maxAging = Math.max(1,...aging.map(x=>x.imp+x.exp));
+ const agingHtml = aging.map((x,i)=>`<tr><td class="cliente-cell">${x.lbl}</td><td style="width:55%;">${barra(x.imp+x.exp,maxAging,i>=4?'var(--rojo)':i===3?'#b8862b':'var(--azul-med)')}</td><td>${x.imp}</td><td>${x.exp}</td></tr>`).join('');
+ const maxEst = Math.max(1,...estados.map(e=>e.n));
+ const estadosHtml = estados.slice(0,8).map(e=>`<tr><td><span class="cliente-cell">${esc(e.etapa)}</span><div style="font-size:11px;color:var(--gris-claro);">${e.tipo}</div></td><td style="width:34%;">${barra(e.n,maxEst,'var(--azul-med)')}</td><td>${f1(e.prom)} d</td><td class="correlativo-cell" title="${esc(e.max.cliente)}">${esc(e.max.correlativo)} · ${e.max.__dh} d</td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--gris);">Sin trámites activos</td></tr>';
+ const tramHtml = tramList.map(([n,t])=>`<tr><td class="cliente-cell">${esc(n)}</td><td>${t.act.length}</td><td>${t.comp.length}</td><td>${t.riesgo?`<span class="pill ${t.riesgo?'bad':'ok'}">${t.riesgo}</span>`:'0'}</td><td>${t.rojo||0}</td><td>${t.ciclo.length?f1(prom(t.ciclo))+' d':'<span style="color:var(--gris-claro);">sin dato</span>'}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--gris);">Sin datos</td></tr>';
+ const cliHtml = cliList.slice(0,8).map(([n,c])=>{ const t=c.V+c.A+c.R; return `<tr><td class="cliente-cell">${esc(n)}</td><td>${c.n}</td><td>${t?`<div style="display:flex;height:9px;border-radius:5px;overflow:hidden;min-width:110px;" title="Verde ${c.V} · Amarillo ${c.A} · Rojo ${c.R}"><div style="width:${c.V*100/t}%;background:var(--verde);"></div><div style="width:${c.A*100/t}%;background:#d6a437;"></div><div style="width:${c.R*100/t}%;background:var(--rojo);"></div></div>`:'<span style="color:var(--gris-claro);">sin selectivo</span>'}</td><td>${t?pct(c.R,t)+'%':'-'}</td></tr>`; }).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--gris);">Sin datos</td></tr>';
+
+ const card = cardRep;
+ cont.innerHTML = `
+  <div class="ger-seccion" style="margin-top:30px;">Equipo y clientes <span class="ger-seccion-cap">Completados y selectivo ${etiquetaPeriodo}</span></div>
+  <div class="rep-grid">
+   ${card('Carga y desempeño por tramitador','Riesgo = vencidos o a 3 días o menos',['Tramitador','Activos','Completados','En riesgo','Selectivo rojo','Ciclo prom.'],tramHtml,'l,r,r,r,r,r')}
+   ${card('Riesgo aduanero por cliente','Verde / Amarillo / Rojo · Top 8 por volumen',['Cliente','Trámites','Distribución','% Rojo'],cliHtml,'l,r,l,r')}
+  </div>
+ `;
+ alinearTablasRep(cont);
 }
 function exportarCSV(){
  const filas = [['Correlativo','Tipo','Cliente (Proveedor)','Cliente a Facturar','No. Documento','No. DM','Producto','Régimen','Operación','Selectivo','Etapa','Fecha ingreso','Fecha solicitud','Fecha límite','Facturación','Valor Trámite','Coordinación Logística','Valor Total','Tramitador','Departamento','Rechazado']];
@@ -2064,20 +2429,143 @@ function dibujarChartPie(id,labels,data,colors,textoCentro){
  });
 }
 
+// ---------- CIERRE DE AÑO ----------
+function anioDeOperacion(o){ const k = mesFacturaKeyDe(o); return k ? k.slice(0,4) : ''; }
+function opsDelAnio(anio){ return operaciones.filter(o=>anioDeOperacion(o)===String(anio)); }
+function esCerrada(o){ return o.etapa===etapasDe(o.tipo).slice(-1)[0] && !o.rechazado; }
+function archivablesCierre(anio){
+ return opsDelAnio(anio).filter(o=>!o.archivado && esCerrada(o) && o.selectivo==='Verde' && o.facturacion==='Facturado');
+}
+function renderCierre(){
+ const sel = document.getElementById('cierreAnio');
+ if(!sel) return;
+ const anios = [...new Set(operaciones.map(anioDeOperacion).filter(Boolean).concat([String(new Date().getFullYear())]))].sort().reverse();
+ const actual = sel.value || String(new Date().getFullYear());
+ sel.innerHTML = anios.map(a=>`<option value="${a}">${a}</option>`).join('');
+ sel.value = anios.includes(actual) ? actual : anios[0];
+ const anio = sel.value;
+ const ops = opsDelAnio(anio);
+ const pendientes = ops.filter(o=>(o.facturacion||'Pendiente')==='Pendiente');
+ const enProforma = ops.filter(o=>o.facturacion==='Proforma enviada');
+ const sinCompletar = ops.filter(o=>!esCerrada(o) && !o.rechazado && !o.archivado);
+ const cerradasNoVerde = ops.filter(o=>!o.archivado && esCerrada(o) && o.selectivo!=='Verde');
+ const archivables = archivablesCierre(anio);
+ const sinFecha = operaciones.filter(o=>!anioDeOperacion(o));
+ const usd = arr=>'$'+arr.reduce((t,o)=>t+totalOperacion(o),0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const fila = (ok,txt,extra)=>`<li style="margin:4px 0;"><span style="font-weight:600;color:${ok?'var(--verde)':'#b45309'};">${ok?'✓':'●'}</span> ${txt}${extra?` <span style="color:var(--gris);">${extra}</span>`:''}</li>`;
+ const sig = parseInt(anio)+1;
+ document.getElementById('cierreChecklist').innerHTML = `
+  <div style="background:var(--verde-fila);border:1px solid var(--borde);border-radius:8px;padding:12px 14px;">
+   <div style="font-size:13px;font-weight:600;">${ops.length} operaciones en ${anio} (${ops.filter(o=>o.tipo==='Importación').length} importaciones · ${ops.filter(o=>o.tipo==='Exportación').length} exportaciones) · ${usd(ops)}</div>
+   <ul style="list-style:none;padding:0;margin:8px 0 0;font-size:12.5px;">
+    ${fila(!pendientes.length, pendientes.length+' pendientes por facturar', pendientes.length?'('+usd(pendientes)+')':'')}
+    ${fila(!enProforma.length, enProforma.length+' con proforma enviada, aún sin marcar Facturado', enProforma.length?'('+usd(enProforma)+')':'')}
+    ${fila(!sinCompletar.length, sinCompletar.length+' trámites sin completar')}
+    ${fila(!cerradasNoVerde.length, cerradasNoVerde.length+' completadas sin Selectivo Verde (no se pueden archivar)')}
+    ${fila(true, archivables.length+' listas para archivar (completadas, Verde y facturadas)')}
+    ${fila(!sinFecha.length, sinFecha.length+' operaciones sin fecha de ingreso ni de solicitud (no entran a ningún año)')}
+   </ul>
+   <div style="font-size:11.5px;color:var(--gris);margin-top:8px;">Cambio a ${sig}: el siguiente correlativo de importación será <b>1-${sig}</b> y el de exportación <b>01-01-${sig} EXP</b>. Se asigna solo según la fecha de hoy; lo de ${anio} conserva su numeración.</div>
+  </div>`;
+ const b = document.getElementById('btnArchivarCierre');
+ if(b){ b.disabled = !archivables.length; b.textContent = '3. Archivar lo cerrado ('+archivables.length+')'; }
+}
+function descargarReporteCierre(anioParam){
+ const anio = (typeof anioParam==='string' && /^\d{4}$/.test(anioParam)) ? anioParam : document.getElementById('cierreAnio').value;
+ const ops = opsDelAnio(anio);
+ if(!ops.length){ mostrarToast('No hay operaciones de '+anio); return; }
+ if(!window.XLSX){ mostrarToast('Librería de Excel no cargó — revisa tu conexión'); return; }
+ const r2 = n=>Math.round((n||0)*100)/100;
+ const wb = XLSX.utils.book_new();
+ const hoja = (nombre, filas, anchos)=>{ const ws = XLSX.utils.aoa_to_sheet(filas); ws['!cols'] = anchos.map(w=>({wch:w})); XLSX.utils.book_append_sheet(wb, ws, nombre); };
+ const suma = (arr,f)=>r2(arr.reduce((t,o)=>t+f(o),0));
+ const imp = ops.filter(o=>o.tipo==='Importación'), exp = ops.filter(o=>o.tipo==='Exportación');
+ const porFact = est=>ops.filter(o=>(o.facturacion||'Pendiente')===est);
+
+ hoja('Resumen',[
+  ['Cierre de año '+anio+' — Blue Logistics'],['Generado', hoyStr()],[],
+  ['Concepto','Operaciones','Monto (USD)'],
+  ['Importaciones', imp.length, suma(imp,totalOperacion)],
+  ['Exportaciones', exp.length, suma(exp,totalOperacion)],
+  ['TOTAL DEL AÑO', ops.length, suma(ops,totalOperacion)],[],
+  ['Facturado', porFact('Facturado').length, suma(porFact('Facturado'),totalOperacion)],
+  ['Proforma enviada (sin facturar)', porFact('Proforma enviada').length, suma(porFact('Proforma enviada'),totalOperacion)],
+  ['Pendiente de facturar', porFact('Pendiente').length, suma(porFact('Pendiente'),totalOperacion)],[],
+  ['Del total: trámites', '', suma(ops,o=>o.valor||0)],
+  ['Del total: coordinación logística', ops.filter(o=>o.valorCoordinacion>0).length, suma(ops,o=>o.valorCoordinacion||0)],
+  ['Del total: horas extra', suma(ops,o=>o.horasTiempoExtra||0)+' h', suma(ops,o=>o.valorTiempoExtra||0)],[],
+  ['Rechazadas', ops.filter(o=>o.rechazado).length, ''],
+  ['Archivadas', ops.filter(o=>o.archivado).length, '']
+ ],[38,16,16]);
+
+ const meses = MESES.map((m,i)=>{
+  const k = anio+'-'+String(i+1).padStart(2,'0');
+  const delMes = ops.filter(o=>mesFacturaKeyDe(o)===k);
+  const i2 = delMes.filter(o=>o.tipo==='Importación'), e2 = delMes.filter(o=>o.tipo==='Exportación');
+  return [m, i2.length, suma(i2,totalOperacion), e2.length, suma(e2,totalOperacion), delMes.length, suma(delMes,totalOperacion)];
+ });
+ meses.push(['TOTAL', imp.length, suma(imp,totalOperacion), exp.length, suma(exp,totalOperacion), ops.length, suma(ops,totalOperacion)]);
+ hoja('Por mes',[['Mes','Import. (ops)','Import. (USD)','Export. (ops)','Export. (USD)','Total ops','Total USD'],...meses],[14,14,14,14,14,12,14]);
+
+ const agrupar = campo=>{
+  const m = {};
+  ops.forEach(o=>{ const k = o[campo]||'(sin asignar)'; const g = m[k] = m[k]||{n:0,tot:0,fac:0,pro:0,pen:0};
+   g.n++; const t = totalOperacion(o); g.tot+=t;
+   const f = o.facturacion||'Pendiente'; if(f==='Facturado') g.fac+=t; else if(f==='Proforma enviada') g.pro+=t; else g.pen+=t; });
+  return Object.entries(m).sort((a,b)=>b[1].tot-a[1].tot).map(([k,g])=>[k,g.n,r2(g.tot),r2(g.fac),r2(g.pro),r2(g.pen)]);
+ };
+ const encAgr = ['','Operaciones','Total USD','Facturado','Proforma enviada','Pendiente'];
+ hoja('Por cliente a facturar',[['Cliente a facturar',...encAgr.slice(1)],...agrupar('clienteFacturar')],[40,13,14,14,16,14]);
+ hoja('Por departamento',[['Departamento',...encAgr.slice(1)],...agrupar('departamento')],[30,13,14,14,16,14]);
+ hoja('Por tramitador',[['Tramitador',...encAgr.slice(1)],...agrupar('responsable')],[30,13,14,14,16,14]);
+
+ const abiertas = ops.filter(o=>(o.facturacion||'Pendiente')!=='Facturado').sort((a,b)=>String(a.clienteFacturar||'').localeCompare(String(b.clienteFacturar||'')));
+ hoja('Sin facturar',[['Tipo','Correlativo','Cliente a facturar','Proveedor','No. DM','Departamento','Estado facturación','No. Proforma','Monto USD'],
+  ...abiertas.map(o=>[o.tipo,o.correlativo||'',o.clienteFacturar||'',o.cliente||'',o.noDM||'',o.departamento||'',o.facturacion||'Pendiente',o.proformaNumero||'',r2(totalOperacion(o))])],[13,16,34,30,14,20,18,14,12]);
+
+ const ordenadas = ops.slice().sort(compararCorrelativoDesc).reverse();
+ hoja('Detalle',[['Tipo','Correlativo','Proveedor','Cliente a facturar','No. Documento','No. DM','Producto','Fecha Ingreso','Fecha Solicitud','Régimen','Operación','Selectivo','Estado de trámite','Tramitador','Departamento','Valor trámite','Coord. logística','Horas extra','Valor horas extra','Total USD','Facturación','No. Proforma','Archivado'],
+  ...ordenadas.map(o=>[o.tipo,o.correlativo||'',o.cliente||'',o.clienteFacturar||'',o.referencia||'',o.noDM||'',o.producto||'',o.fechaInicio||'',o.fechaSolicitud||'',o.regimen||'',o.operacion||'',o.selectivo||'',o.etapa||'',o.responsable||'',o.departamento||'',o.valor||0,o.valorCoordinacion||0,o.horasTiempoExtra||0,o.valorTiempoExtra||0,r2(totalOperacion(o)),o.facturacion||'Pendiente',o.proformaNumero||'',o.archivado?'Sí':'No'])],
+  [13,16,30,30,14,14,24,13,13,10,14,11,22,18,18,12,12,10,12,12,16,14,10]);
+
+ XLSX.writeFile(wb, 'cierre_'+anio+'_control_operativo.xlsx');
+ mostrarToast('✓ Reporte de cierre '+anio+' descargado');
+}
+async function archivarCerradosDelAnio(){
+ const anio = document.getElementById('cierreAnio').value;
+ const lista = archivablesCierre(anio);
+ if(!lista.length){ mostrarToast('No hay nada listo para archivar en '+anio); return; }
+ const imp = lista.filter(o=>o.tipo==='Importación').length, exp = lista.length-imp;
+ if(!confirm('Vas a archivar '+lista.length+' operaciones de '+anio+' ('+imp+' importaciones, '+exp+' exportaciones).\n\nSolo las completadas, con Selectivo Verde y ya Facturadas. Dejan de verse en la pantalla principal pero siguen en Facturación y Reportes, y se pueden restaurar con "Mostrar archivados".\n\n¿Continuar? (Recomendado: descarga primero el respaldo del año)')) return;
+ mostrarToast('Archivando...');
+ try{
+  for(let i=0;i<lista.length;i+=450){
+   const batch = db.batch();
+   lista.slice(i,i+450).forEach(o=>batch.update(colOperaciones.doc(o.id), {archivado:true, actualizadoEn:new Date().toISOString(), actualizadoPor:usuarioActual}));
+   await conTimeout(batch.commit(), 20000);
+  }
+  mostrarToast('✓ '+lista.length+' operaciones de '+anio+' archivadas');
+ }catch(err){
+  console.error(err);
+  mostrarToast('No se pudo archivar todo — revisa la conexión a Firebase y vuelve a intentar');
+ }
+}
+
 // ---------- CONFIGURACIÓN ----------
 // ---------- IMPORTAR DESDE EXCEL ----------
-function descargarRespaldoCompleto(){
- if(!operaciones.length){ mostrarToast('No hay operaciones cargadas todavía'); return; }
+function descargarRespaldoCompleto(anio){
+ const baseOps = anio ? operaciones.filter(o=>anioDeOperacion(o)===String(anio)) : operaciones;
+ if(!baseOps.length){ mostrarToast(anio?'No hay operaciones de '+anio:'No hay operaciones cargadas todavía'); return; }
  const campos = ['id','tipo','correlativo','cliente','clienteFacturar','referencia','noDM','producto',
    'fechaInicio','fechaSolicitud','fechaLimite','regimen','operacion','selectivo','etapa','rechazado',
-   'responsable','departamento','valor','valorCoordinacion','facturacion','proformaNumero','proformaFecha',
+   'responsable','departamento','valor','valorCoordinacion','horasTiempoExtra','valorTiempoExtra','fechaTiempoExtra','etapaDesde','completadoEn','facturacion','proformaNumero','proformaFecha',
    'archivado','notas','creadoPor','creadoEn','actualizadoPor','actualizadoEn'];
- const encabezados = ['ID (interno)','Tipo','Cliente (Proveedor)','Cliente a Facturar','No. Documento','No. DM','Producto',
+ const encabezados = ['ID (interno)','Tipo','Correlativo','Cliente (Proveedor)','Cliente a Facturar','No. Documento','No. DM','Producto',
    'Fecha Ingreso','Fecha Solicitud','Fecha Límite','Régimen','Operación','Selectivo','Estado de trámite','Rechazado',
-   'Tramitador','Departamento','Valor Trámite','Coordinación Logística','Facturación','No. Proforma','Fecha Proforma',
+   'Tramitador','Departamento','Valor Trámite','Coordinación Logística','Horas Extra','Valor Horas Extra','Fecha Horas Extra','Estado desde','Completado en','Facturación','No. Proforma','Fecha Proforma',
    'Archivado','Notas','Creado Por','Creado En','Actualizado Por','Actualizado En'];
  const filas = [encabezados];
- operaciones.forEach(o=>{
+ baseOps.forEach(o=>{
   filas.push(campos.map(c=>{
    const v = o[c];
    if(typeof v==='boolean') return v ? 'Sí' : 'No';
@@ -2089,9 +2577,9 @@ function descargarRespaldoCompleto(){
  const wb = XLSX.utils.book_new();
  XLSX.utils.book_append_sheet(wb, ws, 'Respaldo');
  const fechaArchivo = hoyStr();
- XLSX.writeFile(wb, 'respaldo_control_operativo_'+fechaArchivo+'.xlsx');
- document.getElementById('respaldoInfo').textContent = 'Última descarga: '+fechaArchivo+' · '+operaciones.length+' operaciones';
- mostrarToast('✓ Copia de seguridad descargada ('+operaciones.length+' operaciones)');
+ XLSX.writeFile(wb, 'respaldo_control_operativo_'+(anio?anio+'_':'')+fechaArchivo+'.xlsx');
+ document.getElementById('respaldoInfo').textContent = 'Última descarga: '+fechaArchivo+' · '+baseOps.length+' operaciones'+(anio?' de '+anio:'');
+ mostrarToast('✓ Copia de seguridad descargada ('+baseOps.length+' operaciones'+(anio?' de '+anio:'')+')');
 }
 function descargarPlantillaExcel(){
  const encabezados = ['Tipo','Correlativo','Cliente (Proveedor)','Cliente a Facturar','No. Documento','No. DM','Producto','Fecha Ingreso','Fecha Solicitud','Fecha Límite','Régimen','Operación','Selectivo','Estado de trámite','Rechazado','Tramitador','Departamento','Valor Trámite','Coordinación Logística','Facturación','Archivado','Notas'];
